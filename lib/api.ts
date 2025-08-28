@@ -10,7 +10,7 @@ export async function pay(req: PayRequest): Promise<PayResponse> {
     const r = await fetch('/api/pay', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(req),
+        body: JSON.stringify(req)
     })
     const json = await r.json().catch(() => ({}))
     if (!r.ok || !json?.ok) {
